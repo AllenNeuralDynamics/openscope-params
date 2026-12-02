@@ -10,7 +10,7 @@
   "session_sync_role": "master",
   "session_sync_port": 50091,
   "session_sync_expected_slaves": 2,
-  "session_sync_bind_host": "127.0.0.1",
+  "session_sync_bind_host": "0.0.0.0",
   "session_sync_session_name": "test_subject_2026-12-01_16-00-00",
   "session_sync_allow_bypass": false,
   "participant_id": "behavior",

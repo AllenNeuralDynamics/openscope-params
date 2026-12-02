@@ -2,7 +2,7 @@
 
 These three packs run the harmless `base` launcher on one Windows machine, archive pre-staged test data through the `archives-complete` TCP checkpoint, and invoke the automatic uploader from the behavior master.
 
-The checked-in configuration uses the fixed session name `test_subject_2026-12-01_16-00-00`, TCP port `50091`, and paths below `\\allen\aind\scratch\OpenScope\Slap2\test_scratch`.
+The checked-in configuration uses the fixed session name `test_subject_2026-12-01_16-00-00`, TCP port `50091`, behavior-master host `10.128.53.175`, and paths below `\\allen\aind\scratch\OpenScope\Slap2\test_scratch`.
 
 ## Safety
 

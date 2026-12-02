@@ -9,7 +9,7 @@
   "output_root_folder": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\staged_slap2",
   "session_sync_role": "slave",
   "session_sync_port": 50091,
-  "session_sync_master_host": "127.0.0.1",
+  "session_sync_master_host": "10.128.53.175",
   "session_sync_session_name": "test_subject_2026-12-01_16-00-00",
   "session_sync_allow_bypass": false,
   "participant_id": "slap2",
