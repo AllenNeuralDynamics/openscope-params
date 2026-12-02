@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
+  "launcher_version": ">=0.2.58",
+  "launcher": "base",
+  "protocol_id": 2415,
+  "subject_id": "test_subject",
+  "user_id": "test_operator",
+  "session_uuid": "test_subject_2026-12-01_16-00-00",
+  "output_root_folder": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\staged_behavior",
+  "session_sync_role": "master",
+  "session_sync_port": 50091,
+  "session_sync_expected_slaves": 2,
+  "session_sync_bind_host": "127.0.0.1",
+  "session_sync_session_name": "test_subject_2026-12-01_16-00-00",
+  "session_sync_allow_bypass": false,
+  "participant_id": "behavior",
+  "synchronization_defaults": {
+    "coordination": "tcp",
+    "expected_participants": [
+      "behavior",
+      "slap2",
+      "behavior-videos"
+    ],
+    "timeout_seconds": 300,
+    "retry_interval_seconds": 2,
+    "on_partner_failure": "fail",
+    "prompt_to_continue": false
+  },
+  "pre_acquisition_pipeline": [],
+  "post_acquisition_pipeline": [
+    {
+      "module_type": "launcher_module",
+      "module_path": "session_archiver",
+      "on_failure": "abort",
+      "module_parameters": {
+        "session_dir": "{output_session_folder}",
+        "network_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\archived_test_subject_2026-12-01_16-00-00\\behavior",
+        "backup_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\backup_test_subject_2026-12-01_16-00-00\\behavior",
+        "archive_id": "behavior",
+        "move_to_network": true,
+        "copy_to_backup": false,
+        "skip_completed": true,
+        "max_retries": 1,
+        "remove_empty_dirs": false
+      },
+      "synchronization": {
+        "checkpoint_id": "archives-complete"
+      }
+    },
+    {
+      "module_type": "launcher_module",
+      "module_path": "slap2_uploader",
+      "on_failure": "abort",
+      "module_parameters": {
+        "automatic_upload": true,
+        "upload_session_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\archived_test_subject_2026-12-01_16-00-00",
+        "session_uuid": "test_subject_2026-12-01_16-00-00",
+        "upload_script_args": {
+          "test_upload": true,
+          "dry_run": true,
+          "project": "slap2"
+        }
+      }
+    }
+  ]
+}

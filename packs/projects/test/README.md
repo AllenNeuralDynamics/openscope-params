@@ -1,0 +1,31 @@
+# Synchronized archive and automatic-upload test
+
+These three packs run the harmless `base` launcher on one Windows machine, archive pre-staged test data through the `archives-complete` TCP checkpoint, and invoke the automatic uploader from the behavior master.
+
+The checked-in configuration uses the fixed session name `test_subject_2026-12-01_16-00-00`, TCP port `50091`, and paths below `\\allen\aind\scratch\OpenScope\Slap2\test_scratch`.
+
+## Safety
+
+The uploader has both `test_upload: true` and `dry_run: true`. It generates and locally validates metadata and builds the complete development-service payload, but performs no network submission. To submit to the development transfer service, configure `AIND_TRANSFER_USER_EMAIL` on the behavior machine and change `dry_run` to `false`.
+
+## Pre-staged inputs
+
+Each launcher archives its existing session directory:
+
+- `staged_behavior\test_subject_2026-12-01_16-00-00`
+- `staged_slap2\test_subject_2026-12-01_16-00-00`
+- `staged_behavior_videos\test_subject_2026-12-01_16-00-00`
+
+The corresponding output is consolidated under `archived_test_subject_2026-12-01_16-00-00`. The source data is copied from test-only sessions under `Slap2\Data\test_subject`; those originals must never be modified.
+
+The staged copies represent local launcher output before post-acquisition processing:
+
+- Behavior contains HARP, stimulus, notes, and project files at the session root.
+- SLAP2 contains `dynamic_data`, `instrument.json`, `slap2_machine.json`, and notes at the session root.
+- Camera folders begin under `behavior-videos`. The video pack runs `behavior_videos_flatten` before archival, moving them to the modality root and creating a fresh routing manifest.
+- Copied `launcher_metadata` was removed. Each test launcher creates fresh provenance for this run.
+- `acquisition.json` is intentionally absent so the automatic uploader generates it.
+
+## Running
+
+Start all three packs close together. The behavior pack is the startup/checkpoint master; imaging and behavior-videos are slaves. All three run a brief built-in base-launcher process before synchronized archival. The behavior uploader runs only after all archive copies report success.
