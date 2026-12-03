@@ -1,13 +1,18 @@
 {
   "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
-  "launcher_version": ">=0.2.7",
+  "launcher_version": ">=0.2.58",
   "launcher": "matlab",
   "protocol_id": 2415,
   "output_root_folder": "F:/slap2Data",
   "matlab_engine_name": "slap2_launcher",
   "matlab_entrypoint": "slap2_launcher",
+  "repository_url": "https://github.com/AllenNeuralDynamics/GIAnT-MATLAB.git",
+  "repository_commit_hash": "3b51f589a22cedc1ffaf2ca24b52513c9270169f",
+  "local_repository_path": "C:/OpenScopeRepositories",
   "script_parameters": {
-    "rig_description_path": "C:/Users/ScanImage/Documents/slap2/configuration.json"
+    "rig_description_path": "C:/Users/ScanImage/Documents/slap2/configuration.json",
+    "post_acquisition_annotation": true,
+    "giant_path": "{local_repository_path}/GIAnT-MATLAB"
   },
   "session_sync_role": "slave",
   "session_sync_port": 50001,

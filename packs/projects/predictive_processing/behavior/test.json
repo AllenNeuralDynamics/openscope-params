@@ -2,6 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
   "launcher_version": ">=0.2.58",
   "launcher": "bonsai",
+  "stimulus_short_name": "duration_mismatch_long_zebra",
   "protocol_id": 2415,
   "repository_url": "https://github.com/AllenNeuralDynamics/openscope-community-predictive-processing.git",
   "repository_commit_hash": "c0d146fe17dea846e7e6b7e548050693fae87f36",
@@ -68,7 +69,7 @@
       "module_type": "launcher_module",
       "module_path": "metadata_project_validator",
       "module_parameters": {
-        "metadata_project_name": "Ophys Platform - SLAP2",
+        "metadata_project_name": "OpenScope",
         "metadata_project_path": "{output_session_folder}\\project.json",
         "protocol_id": 2415
       }
@@ -134,6 +135,19 @@
       },
       "synchronization": {
         "checkpoint_id": "archives-complete"
+      }
+    },
+    {
+      "module_type": "launcher_module",
+      "module_path": "slap2_uploader",
+      "on_failure": "abort",
+      "module_parameters": {
+        "automatic_upload": true,
+        "upload_session_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\Data\\{subject_id}\\{session_uuid}",
+        "upload_script_args": {
+          "project": "OpenScope",
+          "user_email": "carter.peene@alleninstitute.org"
+        }
       }
     }
   ]

@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
-  "launcher_version": ">=0.2.7",
+  "launcher_version": ">=0.2.58",
   "launcher": "bonsai",
   "protocol_id": 2415,
   "repository_url": "https://github.com/AllenNeuralDynamics/ophys-passive-visual-stim.git",
@@ -13,10 +13,26 @@
   "session_sync_role": "slave",
   "session_sync_port": 50001,
   "session_sync_master_host": "10.128.53.175",
+  "participant_id": "behavior-videos",
+  "synchronization_defaults": {
+    "coordination": "tcp",
+    "expected_participants": [
+      "behavior",
+      "slap2",
+      "behavior-videos"
+    ],
+    "timeout_seconds": 86400,
+    "retry_interval_seconds": 60,
+    "on_partner_failure": "fail",
+    "prompt_to_continue": true
+  },
   "script_parameters": {
     "ExposureTimeBody": 10000,
     "ExposureTimeFace": 20000,
     "ExposureTimeEye": 20000,
+    "GainBody": 0,
+    "GainFace": 0,
+    "GainEye": 15,
     "FrameRateBody": 30,
     "FrameRateFace": 30,
     "FrameRateEye": 30
@@ -60,11 +76,16 @@
     {
       "module_type": "launcher_module",
       "module_path": "session_archiver",
+      "on_failure": "abort",
       "module_parameters": {
         "session_dir": "{output_session_folder}",
         "network_dir": "\\\\allen\\aind\\scratch\\ophys\\Andrew\\VIP_synaptic_dynamics\\{subject_id}\\{session_uuid}\\behavior-videos",
         "backup_dir": "C:\\BonsaiDataDoC\\Archive\\{subject_id}\\{session_uuid}\\behavior-videos",
+        "archive_id": "behavior-videos",
         "routing_manifest": "{output_session_folder}\\launcher_metadata\\routing_manifest.json"
+      },
+      "synchronization": {
+        "checkpoint_id": "archives-complete"
       }
     }
   ]

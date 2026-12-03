@@ -1,7 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
-  "launcher_version": ">=0.2.7",
+  "launcher_version": ">=0.2.58",
   "launcher": "bonsai",
+  "stimulus_short_name": "8-direction full field drifting gratings",
   "protocol_id": 2415,
   "repository_url": "https://github.com/AllenNeuralDynamics/ophys-passive-visual-stim.git",
   "repository_commit_hash": "main",
@@ -12,9 +13,22 @@
   "output_root_folder": "C:/BonsaiData/scbc/behavior/session_data",
   "session_sync_role": "master",
   "session_sync_port": 50001,
-  "session_sync_expected_slaves": 1,
+  "session_sync_expected_slaves": 2,
   "session_sync_bind_host": "0.0.0.0",
   "modality": "behavior",
+  "participant_id": "behavior",
+  "synchronization_defaults": {
+    "coordination": "tcp",
+    "expected_participants": [
+      "behavior",
+      "slap2",
+      "behavior-videos"
+    ],
+    "timeout_seconds": 86400,
+    "retry_interval_seconds": 60,
+    "on_partner_failure": "fail",
+    "prompt_to_continue": true
+  },
   "script_parameters": {
     "DeviceName": "VCO1_Behavior",
     "GratingTrialParametersFile": "ParameterFiles/8_direction_drifting_grating_params.csv",
@@ -48,7 +62,7 @@
       "module_type": "launcher_module",
       "module_path": "metadata_project_validator",
       "module_parameters": {
-        "metadata_project_name": "Ophys Platform - SLAP2",
+        "metadata_project_name": "Single-cell computations in brain-wide circuits - SLAP2",
         "metadata_project_path": "{output_session_folder}\\project.json",
         "protocol_id": 2415
       }
@@ -82,10 +96,28 @@
     {
       "module_type": "launcher_module",
       "module_path": "session_archiver",
+      "on_failure": "abort",
       "module_parameters": {
         "session_dir": "{output_session_folder}",
         "network_dir": "\\\\allen\\aind\\scratch\\ophys\\SLAP2\\exp data\\Mice\\{subject_id}\\{session_uuid}\\{modality}",
-        "backup_dir": "C:\\BonsaiData\\archive\\{subject_id}\\{session_uuid}\\{modality}"
+        "backup_dir": "C:\\BonsaiData\\archive\\{subject_id}\\{session_uuid}\\{modality}",
+        "archive_id": "behavior"
+      },
+      "synchronization": {
+        "checkpoint_id": "archives-complete"
+      }
+    },
+    {
+      "module_type": "launcher_module",
+      "module_path": "slap2_uploader",
+      "on_failure": "abort",
+      "module_parameters": {
+        "automatic_upload": true,
+        "upload_session_dir": "\\\\allen\\aind\\scratch\\ophys\\SLAP2\\exp data\\Mice\\{subject_id}\\{session_uuid}",
+        "upload_script_args": {
+          "project": "Single-cell computations in brain-wide circuits - SLAP2",
+          "user_email": "m.seyedolmohadesin@alleninstitute.org"
+        }
       }
     }
   ]
