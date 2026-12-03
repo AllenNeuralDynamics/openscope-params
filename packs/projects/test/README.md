@@ -60,13 +60,17 @@ archives at `override-checkpoint-a`, then run a harmless example module at
 `resynchronize-checkpoint-b`. Port `50092` is reserved for this scenario. No
 files are archived and no upload is attempted.
 
-1. Start only the imaging/SLAP2 slave. At checkpoint A, press `C` and confirm
-	that this launcher should proceed independently.
-2. Leave that launcher waiting at checkpoint B. Start the behavior master and
-	behavior-videos slave.
-3. After behavior-videos reports at checkpoint A, press `C` on the behavior
-	master and confirm abandonment of the missing SLAP2 participant.
-4. Confirm behavior and behavior-videos proceed to checkpoint B, where all
+1. Start the imaging/SLAP2 slave, then start the behavior master and the
+	behavior-videos slave so all three complete required startup plan validation.
+2. When post-acquisition begins, leave behavior and behavior-videos waiting at
+	their first archiver confirmation prompts. Accept the SLAP2 archiver defaults
+	so only SLAP2 reaches checkpoint A.
+3. At checkpoint A, press `C` on SLAP2 and confirm that this launcher should
+	proceed independently. Leave it retrying at checkpoint B.
+4. Accept the behavior and behavior-videos archiver defaults. After
+	behavior-videos reports at checkpoint A, press `C` on the behavior master and
+	confirm abandonment of the missing SLAP2 participant.
+5. Confirm behavior and behavior-videos proceed to checkpoint B, where all
 	three launchers synchronize normally without another override.
 
 The SLAP2 and behavior override audit files must identify checkpoint A and

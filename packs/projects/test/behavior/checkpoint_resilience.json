@@ -22,7 +22,7 @@
       "behavior-videos"
     ],
     "timeout_seconds": 300,
-    "retry_interval_seconds": 2,
+    "retry_interval_seconds": 20,
     "on_partner_failure": "fail",
     "prompt_to_continue": true
   },
