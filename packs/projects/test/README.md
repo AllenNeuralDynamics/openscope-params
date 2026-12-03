@@ -9,7 +9,12 @@ behavior-master host `10.128.53.175`, and paths below
 
 ## Safety
 
-The uploader has both `test_upload: true` and `dry_run: true`. It generates and locally validates metadata and builds the complete development-service payload, but performs no network submission. To submit to the development transfer service, configure `AIND_TRANSFER_USER_EMAIL` on the behavior machine and change `dry_run` to `false`.
+The synchronized behavior pack has `test_upload: true` and `dry_run: false`.
+It submits a real job to the development transfer service using
+`carter.peene@alleninstitute.org`; it never targets production. The launcher
+test is successful when the development service accepts the request. The
+downstream transfer is expected to fail when the metadata service cannot
+resolve synthetic subject `999999`.
 
 `behavior/dev_transfer_dispatch.json` is the explicit live-dispatch exception.
 It runs only the uploader against the consolidated test archive and submits a
