@@ -3,14 +3,14 @@
   "launcher_version": ">=0.2.58",
   "launcher": "base",
   "protocol_id": 2415,
-  "subject_id": "test_subject",
+  "subject_id": "999999",
   "user_id": "test_operator",
-  "session_uuid": "test_subject_2026-12-01_16-00-00",
+  "session_uuid": "999999_2099-01-01_00-00-00",
   "output_root_folder": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\staged_slap2",
   "session_sync_role": "slave",
   "session_sync_port": 50091,
   "session_sync_master_host": "10.128.53.175",
-  "session_sync_session_name": "test_subject_2026-12-01_16-00-00",
+  "session_sync_session_name": "999999_2099-01-01_00-00-00",
   "session_sync_allow_bypass": false,
   "participant_id": "slap2",
   "synchronization_defaults": {
@@ -21,7 +21,7 @@
       "behavior-videos"
     ],
     "timeout_seconds": 300,
-    "retry_interval_seconds": 2,
+    "retry_interval_seconds": 20,
     "on_partner_failure": "fail",
     "prompt_to_continue": false
   },
@@ -33,8 +33,8 @@
       "on_failure": "abort",
       "module_parameters": {
         "session_dir": "{output_session_folder}",
-        "network_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\archived_test_subject_2026-12-01_16-00-00\\slap2",
-        "backup_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\backup_test_subject_2026-12-01_16-00-00\\slap2",
+        "network_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\999999_2099-01-01_00-00-00\\slap2",
+        "backup_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\backup_999999_2099-01-01_00-00-00\\slap2",
         "archive_id": "slap2",
         "move_to_network": true,
         "copy_to_backup": false,
