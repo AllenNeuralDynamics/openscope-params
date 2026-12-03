@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
+  "launcher_version": ">=0.2.58",
+  "launcher": "base",
+  "protocol_id": 2415,
+  "subject_id": "999999",
+  "user_id": "test_operator",
+  "session_uuid": "999999_2099-01-01_00-00-00",
+  "output_root_folder": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\dev_transfer_dispatch",
+  "pre_acquisition_pipeline": [],
+  "post_acquisition_pipeline": [
+    {
+      "module_type": "launcher_module",
+      "module_path": "slap2_uploader",
+      "on_failure": "abort",
+      "module_parameters": {
+        "automatic_upload": true,
+        "upload_session_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\999999_2099-01-01_00-00-00",
+        "session_uuid": "999999_2099-01-01_00-00-00",
+        "upload_script_args": {
+          "test_upload": true,
+          "dry_run": false,
+          "project": "OpenScope",
+          "user_email": "carter.peene@alleninstitute.org"
+        }
+      }
+    }
+  ],
+  "description": "Submit the consolidated archived test session to the development transfer service. Each run creates a real development job."
+}

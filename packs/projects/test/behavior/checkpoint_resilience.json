@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
+  "launcher_version": ">=0.2.58",
+  "launcher": "base",
+  "protocol_id": 2415,
+  "subject_id": "999999",
+  "user_id": "test_operator",
+  "session_uuid": "999999_2099-01-01_00-00-00",
+  "output_root_folder": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\staged_behavior",
+  "session_sync_role": "master",
+  "session_sync_port": 50092,
+  "session_sync_expected_slaves": 2,
+  "session_sync_bind_host": "0.0.0.0",
+  "session_sync_session_name": "999999_2099-01-01_00-00-00",
+  "session_sync_allow_bypass": false,
+  "participant_id": "behavior",
+  "synchronization_defaults": {
+    "coordination": "tcp",
+    "expected_participants": [
+      "behavior",
+      "slap2",
+      "behavior-videos"
+    ],
+    "timeout_seconds": 300,
+    "retry_interval_seconds": 20,
+    "on_partner_failure": "fail",
+    "prompt_to_continue": true
+  },
+  "pre_acquisition_pipeline": [],
+  "post_acquisition_pipeline": [
+    {
+      "module_type": "launcher_module",
+      "module_path": "session_archiver",
+      "on_failure": "abort",
+      "module_parameters": {
+        "session_dir": "{output_session_folder}",
+        "network_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\checkpoint_resilience_999999_2099-01-01_00-00-00\\behavior",
+        "backup_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\checkpoint_resilience_backup_999999_2099-01-01_00-00-00\\behavior",
+        "archive_id": "behavior",
+        "move_to_network": true,
+        "copy_to_backup": false,
+        "dry_run": true,
+        "skip_completed": true,
+        "max_retries": 1,
+        "remove_empty_dirs": false
+      },
+      "synchronization": {
+        "checkpoint_id": "override-checkpoint-a"
+      }
+    },
+    {
+      "module_type": "launcher_module",
+      "module_path": "example_post_acquisition_module",
+      "on_failure": "abort",
+      "module_parameters": {},
+      "synchronization": {
+        "checkpoint_id": "resynchronize-checkpoint-b"
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
+  "launcher_version": ">=0.2.58",
+  "launcher": "base",
+  "protocol_id": 2415,
+  "subject_id": "999999",
+  "user_id": "test_operator",
+  "session_uuid": "999999_2099-01-01_00-00-00",
+  "output_root_folder": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\staged_behavior_videos",
+  "session_sync_role": "slave",
+  "session_sync_port": 50091,
+  "session_sync_master_host": "10.128.53.175",
+  "session_sync_session_name": "999999_2099-01-01_00-00-00",
+  "session_sync_allow_bypass": false,
+  "participant_id": "behavior-videos",
+  "synchronization_defaults": {
+    "coordination": "tcp",
+    "expected_participants": [
+      "behavior",
+      "slap2",
+      "behavior-videos"
+    ],
+    "timeout_seconds": 600,
+    "retry_interval_seconds": 20,
+    "on_partner_failure": "fail",
+    "prompt_to_continue": false
+  },
+  "pre_acquisition_pipeline": [],
+  "post_acquisition_pipeline": [
+    {
+      "module_type": "launcher_module",
+      "module_path": "behavior_videos_flatten",
+      "on_failure": "abort",
+      "module_parameters": {
+        "output_session_folder": "{output_session_folder}",
+        "behavior_videos_root": "behavior-videos",
+        "behavior_videos_prune_empty": true,
+        "behavior_videos_copy_only": false
+      }
+    },
+    {
+      "module_type": "launcher_module",
+      "module_path": "session_archiver",
+      "on_failure": "abort",
+      "module_parameters": {
+        "session_dir": "{output_session_folder}",
+        "network_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\999999_2099-01-01_00-00-00\\behavior-videos",
+        "backup_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\backup_999999_2099-01-01_00-00-00\\behavior-videos",
+        "archive_id": "behavior-videos",
+        "move_to_network": true,
+        "copy_to_backup": false,
+        "skip_completed": true,
+        "max_retries": 2,
+        "remove_empty_dirs": false,
+        "routing_manifest": "{output_session_folder}\\launcher_metadata\\routing_manifest.json"
+      },
+      "synchronization": {
+        "checkpoint_id": "archives-complete"
+      }
+    }
+  ]
+}

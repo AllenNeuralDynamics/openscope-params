@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/AllenNeuralDynamics/openscope-params/main/tooling/model_launcher.schema.json",
-  "launcher_version": ">=0.2.7",
+  "launcher_version": ">=0.2.58",
   "launcher": "bonsai",
   "protocol_id": 2415,
   "stimulus_short_name": "sequence_mismatch_long_zebra",
@@ -15,6 +15,19 @@
   "session_sync_port": 50001,
   "session_sync_expected_slaves": 2,
   "session_sync_bind_host": "0.0.0.0",
+  "participant_id": "behavior",
+  "synchronization_defaults": {
+    "coordination": "tcp",
+    "expected_participants": [
+      "behavior",
+      "slap2",
+      "behavior-videos"
+    ],
+    "timeout_seconds": 86400,
+    "retry_interval_seconds": 60,
+    "on_partner_failure": "fail",
+    "prompt_to_continue": true
+  },
   "script_parameters": {
     "stimulus_table_path": "{output_session_folder}\\predictive_processing_session.csv",
     "PortName": "{rig_param:COM_port}",
@@ -112,11 +125,25 @@
     {
       "module_type": "launcher_module",
       "module_path": "session_archiver",
+      "on_failure": "abort",
       "module_parameters": {
         "session_dir": "{output_session_folder}",
         "network_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\Data\\{subject_id}\\{session_uuid}\\behavior",
         "backup_dir": "C:\\BonsaiDataPredictiveProcessing\\Archive\\{subject_id}\\{session_uuid}\\behavior",
+        "archive_id": "behavior",
         "routing_manifest": "{output_session_folder}\\launcher_metadata\\routing_manifest.json"
+      },
+      "synchronization": {
+        "checkpoint_id": "archives-complete"
+      }
+    },
+    {
+      "module_type": "launcher_module",
+      "module_path": "slap2_uploader",
+      "on_failure": "abort",
+      "module_parameters": {
+        "automatic_upload": true,
+        "upload_session_dir": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\Data\\{subject_id}\\{session_uuid}"
       }
     }
   ]
