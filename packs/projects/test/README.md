@@ -1,4 +1,4 @@
-# Synchronized archive and automatic-upload test
+# Launcher archive, synchronization, and upload tests
 
 These three packs run the harmless `base` launcher on one Windows machine, archive pre-staged test data through the `archives-complete` TCP checkpoint, and invoke the automatic uploader from the behavior master.
 
@@ -29,3 +29,50 @@ The staged copies represent local launcher output before post-acquisition proces
 ## Running
 
 Start all three packs close together. The behavior pack is the startup/checkpoint master; imaging and behavior-videos are slaves. All three run a brief built-in base-launcher process before synchronized archival. The behavior uploader runs only after all archive copies report success.
+
+## Archive interruption and repair
+
+Use `behavior/archive_resilience.json` by itself. It archives the pre-staged
+behavior session to an isolated destination with SHA-256 verification and a
+separate backup copy. It does not synchronize or upload.
+
+To test interrupted-run recovery:
+
+1. Remove the `archive_resilience_*` destination and backup directories before
+	the first run. Add a large disposable file to the staged copy if more time
+	is needed to interrupt the transfer.
+2. Start the pack and terminate the launcher while files are being copied.
+3. Start the same pack again and approve reuse of the identified destination.
+4. Confirm the existing run ID resumes, verified files are skipped, remaining
+	files complete, and the timestamped destination manifest finishes with
+	`network_complete`.
+
+To test destination repair after a completed run, delete one archived file and
+modify another, then run the same pack again. Approve destination reuse and
+confirm both files are restored from the staged source while unchanged files
+are checksum-verified without being recopied. The original timestamped run
+manifest must remain alongside the new completed run manifest.
+
+## Checkpoint override and resynchronization
+
+Use the three `checkpoint_resilience.json` packs together. They perform dry-run
+archives at `override-checkpoint-a`, then run a harmless example module at
+`resynchronize-checkpoint-b`. Port `50092` is reserved for this scenario. No
+files are archived and no upload is attempted.
+
+1. Start only the imaging/SLAP2 slave. At checkpoint A, press `C` and confirm
+	that this launcher should proceed independently.
+2. Leave that launcher waiting at checkpoint B. Start the behavior master and
+	behavior-videos slave.
+3. After behavior-videos reports at checkpoint A, press `C` on the behavior
+	master and confirm abandonment of the missing SLAP2 participant.
+4. Confirm behavior and behavior-videos proceed to checkpoint B, where all
+	three launchers synchronize normally without another override.
+
+The SLAP2 and behavior override audit files must identify checkpoint A and
+`override_scope: "current_checkpoint"`. All three checkpoint-B outcomes must
+include all participants, report success, and have no pending participants or
+unacknowledged releases. This scenario exercises an unreachable master, both
+slave and master overrides, a later-checkpoint report retrying against an
+earlier checkpoint, and restoration of normal synchronization at the next
+checkpoint.
