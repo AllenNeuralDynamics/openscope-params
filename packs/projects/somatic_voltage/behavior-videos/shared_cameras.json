@@ -14,6 +14,7 @@
   "session_sync_port": 50001,
   "session_sync_master_host": "10.128.53.175",
   "modality": "behavior-videos",
+  "participant_id": "behavior-videos",
   "script_parameters": {
     "ExposureTimeBody": 10000,
     "ExposureTimeFace": 20000,

@@ -6,5 +6,6 @@
   "user_id": "tester",
   "session_sync_role": "slave",
   "session_sync_port": 47001,
-  "session_sync_master_host": "127.0.0.1"
+  "session_sync_master_host": "127.0.0.1",
+  "participant_id": "slave"
 }

@@ -15,6 +15,7 @@
   "session_sync_port": 50001,
   "session_sync_expected_slaves": 1,
   "session_sync_bind_host": "0.0.0.0",
+  "participant_id": "behavior",
   "script_parameters": {
     "stimulus_table_path": "{output_session_folder}\\predictive_processing_session.csv",
     "PortName": "{rig_param:COM_port}",

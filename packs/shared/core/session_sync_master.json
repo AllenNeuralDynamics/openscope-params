@@ -7,5 +7,6 @@
   "session_sync_role": "master",
   "session_sync_port": 47001,
   "session_sync_expected_slaves": 1,
-  "session_sync_bind_host": "127.0.0.1"
+  "session_sync_bind_host": "127.0.0.1",
+  "participant_id": "master"
 }

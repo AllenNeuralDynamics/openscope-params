@@ -16,6 +16,7 @@
   "session_sync_expected_slaves": 2,
   "session_sync_bind_host": "0.0.0.0",
   "modality": "behavior",
+  "participant_id": "behavior",
   "script_parameters": {
     "DeviceName": "VCO1_Behavior",
     "GratingTrialParametersFile": "ParameterFiles/8_direction_drifting_grating_params.csv",
