@@ -2,21 +2,32 @@
 
 These three packs run the harmless `base` launcher on one Windows machine, archive pre-staged test data through the `archives-complete` TCP checkpoint, and invoke the automatic uploader from the behavior master.
 
-The checked-in configuration uses the fixed session name `test_subject_2026-12-01_16-00-00`, TCP port `50091`, behavior-master host `10.128.53.175`, and paths below `\\allen\aind\scratch\OpenScope\Slap2\test_scratch`.
+The checked-in configuration uses the clearly synthetic subject `999999` and
+fixed session name `999999_2099-01-01_00-00-00`, TCP port `50091`,
+behavior-master host `10.128.53.175`, and paths below
+`\\allen\aind\scratch\OpenScope\Slap2\test_scratch`.
 
 ## Safety
 
 The uploader has both `test_upload: true` and `dry_run: true`. It generates and locally validates metadata and builds the complete development-service payload, but performs no network submission. To submit to the development transfer service, configure `AIND_TRANSFER_USER_EMAIL` on the behavior machine and change `dry_run` to `false`.
 
+`behavior/dev_transfer_dispatch.json` is the explicit live-dispatch exception.
+It runs only the uploader against the consolidated test archive and submits a
+real job to the development transfer service using
+`carter.peene@alleninstitute.org`. Every execution creates another development
+job; do not use it for production data.
+
 ## Pre-staged inputs
 
 Each launcher archives its existing session directory:
 
-- `staged_behavior\test_subject_2026-12-01_16-00-00`
-- `staged_slap2\test_subject_2026-12-01_16-00-00`
-- `staged_behavior_videos\test_subject_2026-12-01_16-00-00`
+- `staged_behavior\999999_2099-01-01_00-00-00`
+- `staged_slap2\999999_2099-01-01_00-00-00`
+- `staged_behavior_videos\999999_2099-01-01_00-00-00`
 
-The corresponding output is consolidated under `archived_test_subject_2026-12-01_16-00-00`. The source data is copied from test-only sessions under `Slap2\Data\test_subject`; those originals must never be modified.
+The corresponding output is consolidated under `999999_2099-01-01_00-00-00`.
+The source data is copied from test-only sessions under
+`Slap2\Data\test_subject`; those originals must never be modified.
 
 The staged copies represent local launcher output before post-acquisition processing:
 
@@ -29,6 +40,11 @@ The staged copies represent local launcher output before post-acquisition proces
 ## Running
 
 Start all three packs close together. The behavior pack is the startup/checkpoint master; imaging and behavior-videos are slaves. All three run a brief built-in base-launcher process before synchronized archival. The behavior uploader runs only after all archive copies report success.
+
+To test development dispatch independently, run
+`behavior/dev_transfer_dispatch.json` after the consolidated archive exists.
+Success requires `launcher_metadata/upload.log` under the archive root to
+contain `Transfer-service dispatch accepted` and a development job identifier.
 
 ## Archive interruption and repair
 
@@ -80,3 +96,20 @@ unacknowledged releases. This scenario exercises an unreachable master, both
 slave and master overrides, a later-checkpoint report retrying against an
 earlier checkpoint, and restoration of normal synchronization at the next
 checkpoint.
+
+## Soma annotation
+
+Use `imaging/soma_annotation.json` on the SLAP2 machine. This standalone pack
+does not synchronize, archive, or upload.
+
+1. Start a short SLAP2 acquisition with valid ROI and metadata files.
+2. Press **End SLAP2 acquisition**.
+3. Confirm that GIAnT opens the post-acquisition annotation windows.
+4. Annotate somata and press **Done** in every ROI window.
+5. Confirm that `postacq_annotations.h5` is created in the session folder and
+	the launcher exits normally.
+
+Cancelling or failing annotation is intentionally non-fatal and is recorded in
+the launcher log. On a machine without SLAP2 and GIAnT, schema validation and
+MATLAB argument forwarding can be checked, but the interactive annotation UI
+cannot be exercised.
