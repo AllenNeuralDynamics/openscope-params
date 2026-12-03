@@ -20,7 +20,7 @@
       "slap2",
       "behavior-videos"
     ],
-    "timeout_seconds": 300,
+    "timeout_seconds": 600,
     "retry_interval_seconds": 20,
     "on_partner_failure": "fail",
     "prompt_to_continue": false
@@ -50,7 +50,7 @@
         "move_to_network": true,
         "copy_to_backup": false,
         "skip_completed": true,
-        "max_retries": 1,
+        "max_retries": 2,
         "remove_empty_dirs": false,
         "routing_manifest": "{output_session_folder}\\launcher_metadata\\routing_manifest.json"
       },
