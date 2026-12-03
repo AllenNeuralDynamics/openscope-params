@@ -4,6 +4,7 @@
   "launcher": "base",
   "protocol_id": 2415,
   "subject_id": "999999",
+  "stimulus_short_name": "dummy_stimulus",
   "user_id": "test_operator",
   "session_uuid": "999999_2099-01-01_00-00-00",
   "output_root_folder": "\\\\allen\\aind\\scratch\\OpenScope\\Slap2\\test_scratch\\staged_behavior",
